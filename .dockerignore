@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+database/database.sqlite
+database/demo.sqlite
+node_modules
+tests
+vendor
+assets
+scripts

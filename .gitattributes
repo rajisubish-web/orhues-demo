@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Compiled Vite output is committed so shared hosting (no npm) can deploy via
+# `git pull`. Never normalise it — the bytes must match what Vite emitted.
+/public/build/** -text

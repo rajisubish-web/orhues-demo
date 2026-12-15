@@ -1,0 +1,6 @@
+@import '../../assets/css/orhues.css';
+@import '../../assets/css/orhues-redesign.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

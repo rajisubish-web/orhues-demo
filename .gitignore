@@ -1,0 +1,33 @@
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/public/*
+/storage/app/livewire-tmp
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+auth.json
+npm-debug.log
+yarn-error.log
+.DS_Store
+/.idea
+/.vscode
+/.fleet
+
+# Local-only dumps. The live database holds real client content — never let a
+# local snapshot ride along with a deploy.
+/orhues.sql
+/storage-public.zip
+
+# Maintenance-mode state. Committing these would flip the live site up or down
+# on the next deploy pull. Always use `artisan down` / `artisan up` instead.
+/storage/framework/down
+/storage/framework/maintenance.php
