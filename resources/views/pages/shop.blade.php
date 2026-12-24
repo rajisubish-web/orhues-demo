@@ -111,6 +111,24 @@
 </p>
 </section>
 
+{{-- Products without a listed price --}}
+<section class="bs-container mt-14 md:mt-20">
+<h2 class="h-serif text-center">More from ORHUES</h2>
+<div class="mt-8 md:mt-10 fs-grid">
+@foreach(['saffron-soap' => 'ORHUES Saffron Soap', 'baby-oil' => 'ORHUES Saffron Baby Oil', 'saffron-drink' => 'ORHUES Saffron Drink', 'gift-box' => 'ORHUES Saffron Gift Box'] as $file => $name)
+<article class="flex flex-col">
+<div class="bs-tile aspect-square">
+<img loading="lazy" decoding="async" src="{{ asset('assets/images/orhues/'.$file.'.webp') }}" alt="{{ $name }}">
+</div>
+<h3 class="mt-4 font-serif text-[1.1rem] leading-snug text-on-surface">{{ $name }}</h3>
+<div class="mt-auto pt-4">
+<a class="cta cta-sm" target="_blank" rel="noopener" href="https://wa.me/919847763936?text={{ rawurlencode('Hi, I would like to know the price of '.$name) }}">Enquire on WhatsApp</a>
+</div>
+</article>
+@endforeach
+</div>
+</section>
+
 {{-- Trust row --}}
 <section class="bs-container mt-10 md:mt-14">
 <div class="flex flex-wrap justify-center gap-x-8 gap-y-6 md:gap-x-16 py-8 border-y border-outline-variant/30 reveal">
