@@ -15,7 +15,7 @@
          data-category="{{ $product->category?->slug }}"
          data-popularity="{{ (int) $product->review_count }}">
 <a href="{{ $productUrl }}" class="group block" aria-label="{{ $product->name }}">
-<div class="bs-tile aspect-[5/4] lg:aspect-[10/9]">
+<div class="bs-tile aspect-square">
 <img loading="lazy" decoding="async" alt="{{ $product->name }}" src="{{ $product->image_url ?: asset('assets/images/kerala-indoor-saffron.webp') }}"/>
 @if($product->tags || ! $inStock)
 <div class="absolute left-4 top-4 flex flex-wrap gap-1.5">
@@ -37,11 +37,11 @@
 @if($meta)
 <span class="bs-label text-primary">{{ implode(' · ', $meta) }}</span>
 @endif
-<h3 class="mt-1.5 font-serif text-[1.45rem] leading-snug text-on-surface">
+<h3 class="mt-1.5 font-serif text-[1.1rem] leading-snug text-on-surface">
 <a href="{{ $productUrl }}" class="transition-colors hover:text-primary">{{ $product->name }}</a>
 </h3>
 @if($product->short_description)
-<p class="mt-2 leading-relaxed text-on-surface-variant line-clamp-2">{{ $product->short_description }}</p>
+<p class="hidden md:block mt-2 text-sm text-on-surface-variant line-clamp-2">{{ $product->short_description }}</p>
 @endif
 @if($rating > 0)
 <div class="mt-3 flex items-center gap-0.5 text-primary-container" aria-label="Rated {{ $rating }} out of 5">
@@ -59,7 +59,7 @@
 @endif
 
 <div class="mt-auto pt-5">
-<div class="flex items-center justify-between gap-3 border-t bs-hairline pt-4">
+<div class="flex flex-wrap items-center justify-between gap-2 border-t bs-hairline pt-4">
 <span class="font-serif text-[1.35rem] text-primary">{{ $product->formatted_price }}</span>
 <button type="button" class="cta cta-sm"
         data-add-to-cart
