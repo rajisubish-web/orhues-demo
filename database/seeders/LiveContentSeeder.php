@@ -249,37 +249,37 @@ HTML;
                 'education-times-features-orhues-ai-saffron-farm',
                 "Education Times Features ORHUES' AI-Powered Indoor Saffron Farm in Kerala",
                 "Education Times featured ORHUES founder James Kappani's AI-powered rooftop farm that grows Kashmir saffron indoors in Thrissur.",
-                '2026-11-01', null, null,
+                '2026-11-01', 'blog/01M95Y6S58VMJQV0ARQCCBBY8D.jpg', null,
             ],
             [
                 'samakalika-malayalam-features-orhues-indoor-saffron',
                 "Samakalika Malayalam Features ORHUES' AI and IoT-Driven Indoor Saffron Farm in Thrissur",
                 "Samakalika Malayalam featured ORHUES and the Kappani family's AI and IoT-controlled indoor saffron farm in Puthur, Thrissur.",
-                '2026-10-28', null, null,
+                '2026-10-28', 'blog/01M95XVVWRXNVWZZRJMK1FE834.jpg', null,
             ],
             [
                 'onmanorama-features-orhues-saffron-seed-success',
                 "Onmanorama Features ORHUES' Saffron Seed Breakthrough in Kerala",
                 "Onmanorama featured ORHUES founder James Kappani's success in producing premium saffron corms indoors in Kerala's tropical climate.",
-                '2026-07-27', null, null,
+                '2026-07-27', 'blog/01M95Y1J1FFJDKMAN8JJ1Y358H.jpg', null,
             ],
             [
                 'manorama-online-visits-kashmiri-kesar-agri-tech-exploring-the-possibilities-of-indoor-saffron-cultivation-in-kerala-2',
                 'Manorama Online Visits Kashmiri Kesar Agri Tech – Exploring the Possibilities of Indoor Saffron Cultivation in Kerala',
                 'Manorama Online visits Kashmiri Kesar Agri Tech to explore the possibilities of indoor saffron cultivation in Kerala.',
-                '2025-12-06', null, null,
+                '2025-12-06', 'blog/01M95VBD4KMMPHHYRKDTMH99SZ.jpg', null,
             ],
             [
                 'etv-bharat-features-orhues-indoor-saffron-thrissur',
                 "ETV Bharat Features ORHUES' Indoor Saffron Success in Thrissur",
                 'ETV Bharat featured ORHUES founder James Kappani and the climate-controlled room in Puthur where Kashmiri saffron now blooms.',
-                '2025-11-13', null, null,
+                '2025-11-13', 'blog/01M95YBT6KBSEW2RD16HQTX40W.jpg', null,
             ],
             [
                 'mathrubhumi-english-features-kashmiri-kesar-agri-techs-innovative-indoor-saffron-cultivation-in-thrissur',
                 "Mathrubhumi English Features Kashmiri Kesar Agri Tech's Innovative Indoor Saffron Cultivation in Thrissur",
                 'Mathrubhumi English featured founder James Kappani and the indoor saffron grow room he built in the attic of his home in Thrissur, Kerala.',
-                '2025-09-11', null, null,
+                '2025-09-11', 'blog/01M960R2EXM34XMNDKCY3VZZP9.jpg', null,
             ],
         ];
 
