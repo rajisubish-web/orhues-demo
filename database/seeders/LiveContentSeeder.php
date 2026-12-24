@@ -144,7 +144,7 @@ class LiveContentSeeder extends Seeder
                 'name' => 'ORHUES Premium Mongra Saffron',
                 'short' => 'All-red saffron threads, grown indoors in Kerala.',
                 'price' => 680, 'weight' => '1 g',
-                'image' => 'products/01M8HZB3P2YKY4RR31CZ92GEW1.jpg',
+                'image' => $this->copySeedImage('assets/images/orhues/mongra-saffron.webp'),
                 'best' => true,
             ],
             [
@@ -152,7 +152,7 @@ class LiveContentSeeder extends Seeder
                 'name' => 'ORHUES Saffron Honey',
                 'short' => 'Honey infused with ORHUES saffron.',
                 'price' => 300, 'weight' => '130 g',
-                'image' => 'products/01M8HZB3P3478RFARMM8K8ZV2V.jpg',
+                'image' => $this->copySeedImage('assets/images/orhues/saffron-honey.webp'),
                 'best' => false,
             ],
             [
@@ -160,7 +160,7 @@ class LiveContentSeeder extends Seeder
                 'name' => 'ORHUES Saffron Infused Almond Oil',
                 'short' => 'Almond oil infused with ORHUES saffron.',
                 'price' => 430, 'weight' => '50 ml',
-                'image' => 'products/01M8HZSN91SNSP2DHH4KZTQ3HE.jpg',
+                'image' => $this->copySeedImage('assets/images/orhues/almond-oil.webp'),
                 'best' => false,
             ],
         ];
