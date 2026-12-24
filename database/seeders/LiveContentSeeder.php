@@ -6,9 +6,12 @@ use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Counter;
 use App\Models\Faq;
+use App\Models\FeatureCard;
+use App\Models\FooterLink;
 use App\Models\GalleryItem;
 use App\Models\HeroSection;
 use App\Models\MasterclassCourse;
+use App\Models\PageSection;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\SiteSetting;
@@ -40,6 +43,9 @@ class LiveContentSeeder extends Seeder
             $this->faqs();
             $this->masterclass();
             $this->social();
+            $this->homeSections();
+            $this->technologyCards();
+            $this->navigation();
         });
     }
 
@@ -177,41 +183,88 @@ class LiveContentSeeder extends Seeder
         BlogPost::query()->delete();
 
         $category = BlogCategory::where('slug', 'industry-news')->first();
+        $fallbackCover = $this->copySeedImage('assets/images/saffron-crocus-bloom.webp');
 
+        $channeliamBody = <<<'HTML'
+<p>We are pleased to share that <strong>Channeliam</strong> has featured ORHUES and the journey of our founder and CEO, <strong>James Kappani</strong>, in a Malayalam report published on 6 December 2026 by the Channeliam News Desk.</p>
+<h2>Media Coverage Highlights</h2>
+<p>The report traces how James returned to Kerala after twenty years in Saudi Arabia's defence sector and went on to build ORHUES in Puthur, Thrissur, where saffron is grown 100% organically in closed rooms with controlled temperature, humidity and light.</p>
+<h2>Key Discussion Points from the Report</h2>
+<ul>
+<li>Why did the journey move from vegetable exports to saffron?</li>
+<li>How can saffron be grown indoors in Kerala's tropical climate?</li>
+<li>What challenges did indoor cultivation bring?</li>
+<li>Which value-added saffron products has ORHUES launched?</li>
+<li>What milestones and recognition has ORHUES achieved?</li>
+</ul>
+<h2>Our Perspective</h2>
+<p>James first tried exporting vegetables, but Kerala could not supply export volumes, so he looked for a high-value crop he could produce himself in small quantities. Keeping the crop disease-free meant a fully closed growing room, and backup systems now handle Kerala's power cuts. Our saffron products, from Saffron Baby Oil and Almond Oil to Saffron Soap and Saffron Honey, are available on orhues.com and IndiaMART. We have also built an ESP32-based smart climate and lighting controller that can be used for other indoor and polyhouse crops.</p>
+<p>The report also notes KFRI certification of our indoor-grown daughter corms, our saffron prototype centre at Puthur Zoological Park, our participation in Huddle Global 2026, and more than 20 workshops for over 100 entrepreneurs from India, Sri Lanka, the USA and Canada.</p>
+<h2>Our Thanks</h2>
+<p>We thank Channeliam for featuring our work and sharing our saffron story with their readers.</p>
+<h2>Read the Original Media Report</h2>
+<p>Read the complete report published by <a href="https://channeliam.com/2026/12/06/james-kappani-saffron-cultivation-kerala/" target="_blank" rel="noopener">Channeliam: James Kappani's saffron cultivation in Kerala</a>.</p>
+HTML;
+
+        // [slug, title, excerpt, published_at, cover (live storage path or null), body (html or null)]
         $rows = [
             [
-                'slug' => 'channeliam-features-orhues-indoor-saffron-kerala',
-                'title' => "Channeliam Features ORHUES and James Kappani's Indoor Saffron Journey in Kerala",
-                'excerpt' => "Channeliam featured ORHUES and founder James Kappani's journey from defence to growing 100% organic saffron indoors in Thrissur, Kerala.",
-                'days_ago' => 10,
+                'channeliam-features-orhues-indoor-saffron-kerala',
+                "Channeliam Features ORHUES and James Kappani's Indoor Saffron Journey in Kerala",
+                "Channeliam featured ORHUES and founder James Kappani's journey from defence to growing 100% organic saffron indoors in Thrissur, Kerala.",
+                '2026-12-06', 'blog/01M95XND1PFQFBQPJ37D0SWFNE.jpg', $channeliamBody,
             ],
             [
-                'slug' => 'education-times-features-orhues-ai-saffron-farm',
-                'title' => "Education Times Features ORHUES' AI-Powered Indoor Saffron Farm in Kerala",
-                'excerpt' => "Education Times featured ORHUES founder James Kappani's AI-powered rooftop farm that grows Kashmir saffron indoors in Thrissur.",
-                'days_ago' => 20,
+                'education-times-features-orhues-ai-saffron-farm',
+                "Education Times Features ORHUES' AI-Powered Indoor Saffron Farm in Kerala",
+                "Education Times featured ORHUES founder James Kappani's AI-powered rooftop farm that grows Kashmir saffron indoors in Thrissur.",
+                '2026-11-01', null, null,
             ],
             [
-                'slug' => 'samakalika-malayalam-features-orhues-indoor-saffron',
-                'title' => "Samakalika Malayalam Features ORHUES' AI and IoT-Driven Indoor Saffron Farm in Thrissur",
-                'excerpt' => "Samakalika Malayalam featured ORHUES and the Kappani family's AI and IoT-controlled indoor saffron farm in Puthur, Thrissur.",
-                'days_ago' => 30,
+                'samakalika-malayalam-features-orhues-indoor-saffron',
+                "Samakalika Malayalam Features ORHUES' AI and IoT-Driven Indoor Saffron Farm in Thrissur",
+                "Samakalika Malayalam featured ORHUES and the Kappani family's AI and IoT-controlled indoor saffron farm in Puthur, Thrissur.",
+                '2026-10-28', null, null,
+            ],
+            [
+                'onmanorama-features-orhues-saffron-seed-success',
+                "Onmanorama Features ORHUES' Saffron Seed Breakthrough in Kerala",
+                "Onmanorama featured ORHUES founder James Kappani's success in producing premium saffron corms indoors in Kerala's tropical climate.",
+                '2026-07-27', null, null,
+            ],
+            [
+                'manorama-online-visits-kashmiri-kesar-agri-tech-exploring-the-possibilities-of-indoor-saffron-cultivation-in-kerala-2',
+                'Manorama Online Visits Kashmiri Kesar Agri Tech – Exploring the Possibilities of Indoor Saffron Cultivation in Kerala',
+                'Manorama Online visits Kashmiri Kesar Agri Tech to explore the possibilities of indoor saffron cultivation in Kerala.',
+                '2025-12-06', null, null,
+            ],
+            [
+                'etv-bharat-features-orhues-indoor-saffron-thrissur',
+                "ETV Bharat Features ORHUES' Indoor Saffron Success in Thrissur",
+                'ETV Bharat featured ORHUES founder James Kappani and the climate-controlled room in Puthur where Kashmiri saffron now blooms.',
+                '2025-11-13', null, null,
+            ],
+            [
+                'mathrubhumi-english-features-kashmiri-kesar-agri-techs-innovative-indoor-saffron-cultivation-in-thrissur',
+                "Mathrubhumi English Features Kashmiri Kesar Agri Tech's Innovative Indoor Saffron Cultivation in Thrissur",
+                'Mathrubhumi English featured founder James Kappani and the indoor saffron grow room he built in the attic of his home in Thrissur, Kerala.',
+                '2025-09-11', null, null,
             ],
         ];
 
-        foreach ($rows as $i => $r) {
+        foreach ($rows as $i => [$slug, $title, $excerpt, $date, $cover, $body]) {
             BlogPost::create([
                 'blog_category_id' => $category?->id,
                 'type' => 'blog',
-                'title' => $r['title'],
-                'slug' => $r['slug'],
-                'excerpt' => $r['excerpt'],
-                'body' => '<p>' . e($r['excerpt']) . '</p>',
-                'cover_image_path' => $this->copySeedImage('assets/images/saffron-crocus-bloom.webp'),
-                'cover_image_alt' => 'Saffron crocus flowers in bloom',
-                'author_name' => 'Orhues',
+                'title' => $title,
+                'slug' => $slug,
+                'excerpt' => $excerpt,
+                'body' => $body ?? '<p>' . e($excerpt) . '</p>',
+                'cover_image_path' => $cover ?? $fallbackCover,
+                'cover_image_alt' => $title,
+                'author_name' => 'ORHUES Team',
                 'is_featured' => $i === 0,
-                'published_at' => now()->subDays($r['days_ago']),
+                'published_at' => $date . ' 09:00:00',
             ]);
         }
     }
@@ -275,6 +328,77 @@ class LiveContentSeeder extends Seeder
 
         foreach ($links as $platform => $url) {
             SocialLink::whereRaw('LOWER(platform) = ?', [$platform])->update(['url' => $url]);
+        }
+    }
+
+    private function homeSections(): void
+    {
+        $rows = [
+            'who_we_are' => ['OUR STORY', 'Kashmir Saffron, Grown Indoors in Kerala', 'Orhues began in 2024 when James Kappani set out to grow saffron in a small, sealed room in Puthur, Thrissur. Today we grow, test and sell our own saffron, and train others to do the same.'],
+            'media' => ['As Seen On', 'Media Coverage', "Orhues in the news: features and interviews from leading Malayalam channels and media on Kerala's first premium indoor saffron farm."],
+            'testimonials' => ['IN THE NEWS', 'What the Press Says', 'Excerpts from independent news reports about our indoor saffron farm in Thrissur.'],
+            'journal' => ['Blog', 'Stories from the Fields', 'News coverage, cultivation insights and updates from our indoor saffron farm.'],
+        ];
+
+        foreach ($rows as $key => [$eyebrow, $heading, $sub]) {
+            PageSection::where('page_slug', 'home')->where('section_key', $key)->update([
+                'eyebrow' => $eyebrow,
+                'heading' => $heading,
+                'subheading' => $sub,
+            ]);
+        }
+    }
+
+    private function technologyCards(): void
+    {
+        $cards = [
+            'Precision Climate Control' => [
+                'Precision Climate Control',
+                'A chiller, humidifiers and dehumidifiers take the room through a 4°C to 35°C cycle that follows the saffron year in Kashmir, from warm summer rest to cool autumn flowering.',
+            ],
+            'Spectrum-Tuned LED Lighting' => [
+                'Controlled Grow Lighting',
+                'The room is sealed from daylight. LED and UV grow lights give the plants the light each growth stage needs, on a timer and without the heat of ordinary lamps.',
+            ],
+            'IoT Monitoring' => [
+                'Our Own IoT Controllers',
+                'ESP32-based climate and lighting controllers, designed in-house, read the sensors and adjust the room on their own. Cameras and alerts let us check the crop from anywhere.',
+            ],
+        ];
+
+        foreach ($cards as $oldTitle => [$title, $description]) {
+            FeatureCard::where('title', $oldTitle)->update([
+                'title' => $title,
+                'description' => $description,
+            ]);
+        }
+    }
+
+    private function navigation(): void
+    {
+        FooterLink::where('group', 'header_primary')->delete();
+
+        $items = [
+            ['Home', '/'],
+            ['Shop', '/shop'],
+            ['Our Story', '/heritage'],
+            ['Our Services', '/services'],
+            ['Technology', '/technology'],
+            ['Blog', '/blog'],
+            ['Press Release', '/press-releases'],
+            ['Gallery', '/gallery'],
+            ['Contact', '/contact'],
+        ];
+
+        foreach ($items as $i => [$label, $url]) {
+            FooterLink::create([
+                'group' => 'header_primary',
+                'label' => $label,
+                'route_name' => null,
+                'url' => $url,
+                'sort_order' => $i,
+                'is_active' => true,
+            ]);
         }
     }
 }
