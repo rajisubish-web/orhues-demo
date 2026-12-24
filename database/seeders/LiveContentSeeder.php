@@ -37,7 +37,6 @@ class LiveContentSeeder extends Seeder
             $this->hero();
             $this->counters();
             $this->products();
-            $this->galleryPhotos();
             $this->testimonials();
             $this->blog();
             $this->featuredVideos();
@@ -101,67 +100,55 @@ class LiveContentSeeder extends Seeder
         }
     }
 
-    private function galleryPhotos(): void
-    {
-        GalleryItem::query()->where('page_section', 'gallery')->delete();
-
-        $photos = [
-            'gift-box' => 'ORHUES Saffron Gift Box',
-            'mongra-saffron' => 'ORHUES Premium Mongra Saffron',
-            'saffron-honey' => 'ORHUES Saffron Honey',
-            'almond-oil' => 'ORHUES Saffron Almond Oil',
-            'baby-oil' => 'ORHUES Saffron Baby Oil',
-            'saffron-soap' => 'ORHUES Saffron Soap',
-            'saffron-drink' => 'ORHUES Saffron Drink',
-            'cultivation-unit' => 'ORHUES Smart Cultivation Unit',
-        ];
-
-        $order = 1;
-        foreach ($photos as $file => $title) {
-            GalleryItem::create([
-                'page_section' => 'gallery',
-                'category' => $file === 'cultivation-unit' ? 'technology' : 'products',
-                'media_type' => 'image',
-                'image_path' => $this->copySeedImage("assets/images/orhues/{$file}.webp"),
-                'title' => $title,
-                'alt_text' => $title,
-                'sort_order' => $order++,
-                'is_active' => true,
-            ]);
-        }
-    }
-
     private function products(): void
     {
         Product::query()->delete();
 
         $threads = ProductCategory::where('slug', 'saffron-threads')->first();
         $infusions = ProductCategory::where('slug', 'infusions')->first();
+        $skin = ProductCategory::updateOrCreate(
+            ['slug' => 'skin-care'],
+            ['name' => 'Skin & Baby Care', 'description' => 'Saffron-infused soap and oils.', 'sort_order' => 4, 'is_active' => true]
+        );
 
+        // Photos are the ORHUES packshots shipped in public/assets/images/products.
+        // Descriptions repeat what is printed on each pack. Prices for the soap and
+        // baby oil are placeholders; edit them in /admin > Products.
         $rows = [
             [
                 'cat' => $threads, 'slug' => 'premium-harvest',
                 'name' => 'ORHUES Premium Mongra Saffron',
-                'short' => 'All-red saffron threads, grown indoors in Kerala.',
+                'short' => 'Hand-picked, premium grade pure Kashmiri saffron.',
                 'price' => 680, 'weight' => '1 g',
-                'image' => $this->copySeedImage('assets/images/orhues/mongra-saffron.webp'),
-                'best' => true,
+                'image' => 'saffron-jar', 'best' => true,
             ],
             [
                 'cat' => $infusions, 'slug' => 'saffron-infused-honey',
                 'name' => 'ORHUES Saffron Honey',
-                'short' => 'Honey infused with ORHUES saffron.',
+                'short' => 'Raw, unfiltered, unprocessed honey infused with saffron.',
                 'price' => 300, 'weight' => '130 g',
-                'image' => $this->copySeedImage('assets/images/orhues/saffron-honey.webp'),
-                'best' => false,
+                'image' => 'saffron-honey', 'best' => false,
             ],
             [
                 'cat' => $infusions, 'slug' => 'saffron-infused-almond-oil',
                 'name' => 'ORHUES Saffron Infused Almond Oil',
-                'short' => 'Almond oil infused with ORHUES saffron.',
+                'short' => 'Pure and natural saffron almond oil. Nourishes skin and hair for a radiant, natural glow.',
                 'price' => 430, 'weight' => '50 ml',
-                'image' => $this->copySeedImage('assets/images/orhues/almond-oil.webp'),
-                'best' => false,
+                'image' => 'saffron-almond-oil', 'best' => false,
+            ],
+            [
+                'cat' => $skin, 'slug' => 'saffron-baby-oil',
+                'name' => 'ORHUES Saffron Baby Oil',
+                'short' => 'A pure homemade remedy, infused with Kashmiri saffron, for soft and glowing healthy skin.',
+                'price' => 350, 'weight' => null,
+                'image' => 'saffron-baby-oil', 'best' => false,
+            ],
+            [
+                'cat' => $skin, 'slug' => 'saffron-soap',
+                'name' => 'ORHUES Saffron Soap',
+                'short' => 'Saffron soap for soft, natural and healthy skin.',
+                'price' => 180, 'weight' => '75 g',
+                'image' => 'saffron-soap', 'best' => false,
             ],
         ];
 
@@ -171,11 +158,11 @@ class LiveContentSeeder extends Seeder
                 'name' => $r['name'],
                 'slug' => $r['slug'],
                 'short_description' => $r['short'],
-                'description' => $r['short'] . ' Grown and packed at the ORHUES indoor saffron farm in Puthur, Thrissur, Kerala.',
+                'description' => $r['short'] . ' Made at the ORHUES indoor saffron farm in Puthur, Thrissur, Kerala.',
                 'price' => $r['price'],
                 'currency' => 'INR',
                 'weight' => $r['weight'],
-                'image_path' => $r['image'],
+                'image_path' => $this->copySeedImage('assets/images/products/' . $r['image'] . '.webp'),
                 'rating' => null,
                 'review_count' => 0,
                 'stock' => 50,
@@ -249,37 +236,37 @@ HTML;
                 'education-times-features-orhues-ai-saffron-farm',
                 "Education Times Features ORHUES' AI-Powered Indoor Saffron Farm in Kerala",
                 "Education Times featured ORHUES founder James Kappani's AI-powered rooftop farm that grows Kashmir saffron indoors in Thrissur.",
-                '2026-11-01', 'blog/01M95Y6S58VMJQV0ARQCCBBY8D.jpg', null,
+                '2026-11-01', null, null,
             ],
             [
                 'samakalika-malayalam-features-orhues-indoor-saffron',
                 "Samakalika Malayalam Features ORHUES' AI and IoT-Driven Indoor Saffron Farm in Thrissur",
                 "Samakalika Malayalam featured ORHUES and the Kappani family's AI and IoT-controlled indoor saffron farm in Puthur, Thrissur.",
-                '2026-10-28', 'blog/01M95XVVWRXNVWZZRJMK1FE834.jpg', null,
+                '2026-10-28', null, null,
             ],
             [
                 'onmanorama-features-orhues-saffron-seed-success',
                 "Onmanorama Features ORHUES' Saffron Seed Breakthrough in Kerala",
                 "Onmanorama featured ORHUES founder James Kappani's success in producing premium saffron corms indoors in Kerala's tropical climate.",
-                '2026-07-27', 'blog/01M95Y1J1FFJDKMAN8JJ1Y358H.jpg', null,
+                '2026-07-27', null, null,
             ],
             [
                 'manorama-online-visits-kashmiri-kesar-agri-tech-exploring-the-possibilities-of-indoor-saffron-cultivation-in-kerala-2',
                 'Manorama Online Visits Kashmiri Kesar Agri Tech – Exploring the Possibilities of Indoor Saffron Cultivation in Kerala',
                 'Manorama Online visits Kashmiri Kesar Agri Tech to explore the possibilities of indoor saffron cultivation in Kerala.',
-                '2025-12-06', 'blog/01M95VBD4KMMPHHYRKDTMH99SZ.jpg', null,
+                '2025-12-06', null, null,
             ],
             [
                 'etv-bharat-features-orhues-indoor-saffron-thrissur',
                 "ETV Bharat Features ORHUES' Indoor Saffron Success in Thrissur",
                 'ETV Bharat featured ORHUES founder James Kappani and the climate-controlled room in Puthur where Kashmiri saffron now blooms.',
-                '2025-11-13', 'blog/01M95YBT6KBSEW2RD16HQTX40W.jpg', null,
+                '2025-11-13', null, null,
             ],
             [
                 'mathrubhumi-english-features-kashmiri-kesar-agri-techs-innovative-indoor-saffron-cultivation-in-thrissur',
                 "Mathrubhumi English Features Kashmiri Kesar Agri Tech's Innovative Indoor Saffron Cultivation in Thrissur",
                 'Mathrubhumi English featured founder James Kappani and the indoor saffron grow room he built in the attic of his home in Thrissur, Kerala.',
-                '2025-09-11', 'blog/01M960R2EXM34XMNDKCY3VZZP9.jpg', null,
+                '2025-09-11', null, null,
             ],
         ];
 
