@@ -37,6 +37,7 @@ class LiveContentSeeder extends Seeder
             $this->hero();
             $this->counters();
             $this->products();
+            $this->galleryPhotos();
             $this->testimonials();
             $this->blog();
             $this->featuredVideos();
@@ -96,6 +97,36 @@ class LiveContentSeeder extends Seeder
                 'value' => $value,
                 'suffix' => $suffix,
                 'sort_order' => $i + 1,
+            ]);
+        }
+    }
+
+    private function galleryPhotos(): void
+    {
+        GalleryItem::query()->where('page_section', 'gallery')->delete();
+
+        $photos = [
+            'gift-box' => 'ORHUES Saffron Gift Box',
+            'mongra-saffron' => 'ORHUES Premium Mongra Saffron',
+            'saffron-honey' => 'ORHUES Saffron Honey',
+            'almond-oil' => 'ORHUES Saffron Almond Oil',
+            'baby-oil' => 'ORHUES Saffron Baby Oil',
+            'saffron-soap' => 'ORHUES Saffron Soap',
+            'saffron-drink' => 'ORHUES Saffron Drink',
+            'cultivation-unit' => 'ORHUES Smart Cultivation Unit',
+        ];
+
+        $order = 1;
+        foreach ($photos as $file => $title) {
+            GalleryItem::create([
+                'page_section' => 'gallery',
+                'category' => $file === 'cultivation-unit' ? 'technology' : 'products',
+                'media_type' => 'image',
+                'image_path' => $this->copySeedImage("assets/images/orhues/{$file}.webp"),
+                'title' => $title,
+                'alt_text' => $title,
+                'sort_order' => $order++,
+                'is_active' => true,
             ]);
         }
     }
