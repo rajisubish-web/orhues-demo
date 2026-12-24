@@ -124,9 +124,9 @@
 @foreach($featuredProducts as $product)
 @php($inStock = $product->stock === null || $product->stock > 0)
 {{-- The name's link stretches over the tile; the Add button sits above it. --}}
-<article class="group bs-tile aspect-[5/4] lg:aspect-[10/9] reveal stagger-{{ min($loop->iteration, 4) }} @if($loop->last && $loop->count === 3) sm:col-span-2 sm:aspect-[2/1] lg:col-span-1 lg:aspect-[10/9] @endif">
+<article class="group relative flex flex-col bg-white reveal stagger-{{ min($loop->iteration, 4) }}" style="border-radius:24px;padding:12px;box-shadow:0 6px 24px rgba(80,50,20,.08)">
+<div class="bs-tile" style="aspect-ratio:1/1">
 <img loading="lazy" decoding="async" alt="{{ $product->name }}" src="{{ $product->image_url ?: $fallbackImage }}"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true"></div>
 @if($product->tags || ! $inStock)
 <div class="absolute left-4 top-4 flex flex-wrap gap-1.5">
 @if($product->is_best_seller)
@@ -140,16 +140,17 @@
 @endunless
 </div>
 @endif
-<div class="absolute inset-x-0 bottom-0 p-5 md:p-6 text-white">
+</div>
+<div class="flex flex-col flex-1 p-3 md:p-4">
 @if($product->weight)
-<span class="bs-label text-white/80">{{ $product->weight }}</span>
+<span class="bs-label text-on-surface-variant">{{ $product->weight }}</span>
 @endif
-<h3 class="mt-1 font-serif text-[1.45rem] leading-tight">
-<a href="{{ route('shop.show', $product) }}" class="after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[24px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white">{{ $product->name }}</a>
+<h3 class="mt-1 font-serif text-[1.25rem] leading-snug text-on-surface">
+<a href="{{ route('shop.show', $product) }}" class="after:absolute after:inset-0 after:z-[1] after:content-['']">{{ $product->name }}</a>
 </h3>
-<div class="mt-3 flex items-center justify-between gap-3">
-<span class="font-serif italic text-lg text-secondary-fixed">{{ $product->formatted_price }}</span>
-<button type="button" class="cta cta-sm cta-light relative z-[2] shrink-0"
+<div class="flex items-center justify-between gap-3" style="margin-top:auto;padding-top:14px">
+<span class="font-serif italic text-xl text-primary">{{ $product->formatted_price }}</span>
+<button type="button" class="cta cta-sm relative z-[2] shrink-0"
         data-add-to-cart
         data-name="{{ $product->name }}"
         data-price="{{ number_format((float) $product->price, 2, '.', '') }}"
