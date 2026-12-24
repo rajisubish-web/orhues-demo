@@ -41,7 +41,8 @@ ENV APP_KEY=base64:HL4w5+JGz2fiEU9Y9nIHGrPhD/AW/j0wuEKkhZ9O5Gc= \
     QUEUE_CONNECTION=sync
 RUN touch database/demo.sqlite \
     && php artisan migrate --force --no-interaction \
-    && php artisan db:seed --force --no-interaction
+    && php artisan db:seed --force --no-interaction \
+    && php artisan storage:link
 
 FROM base AS runtime
 

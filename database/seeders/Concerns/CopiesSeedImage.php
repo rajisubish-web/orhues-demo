@@ -10,6 +10,11 @@ trait CopiesSeedImage
     {
         $source = base_path($sourceRelative);
 
+        // The bundled .webp seed images live under public/assets, not the top-level assets folder.
+        if (! file_exists($source)) {
+            $source = public_path($sourceRelative);
+        }
+
         if (! file_exists($source)) {
             return null;
         }

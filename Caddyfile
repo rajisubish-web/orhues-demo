@@ -2,7 +2,21 @@
     root * /app/public
     encode zstd gzip
 
-    php_server {
-        try_files {path} index.php
+    # DEMO: product/hero/gallery photos uploaded on the live site are fetched from orhues.com.
+    # (Locally seeded sample images live under /storage/seed and are served from this container.)
+    @live {
+        path /storage/*
+        not path /storage/seed/*
+    }
+    handle @live {
+        reverse_proxy https://orhues.com {
+            header_up Host orhues.com
+        }
+    }
+
+    handle {
+        php_server {
+            try_files {path} index.php
+        }
     }
 }

@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             MasterclassCurriculumSeeder::class,
             GalleryFilterSeeder::class,
             ContactSubjectSeeder::class,
+            LiveContentSeeder::class,
         ]);
     }
 }
