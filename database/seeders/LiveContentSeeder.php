@@ -106,14 +106,10 @@ class LiveContentSeeder extends Seeder
 
         $threads = ProductCategory::where('slug', 'saffron-threads')->first();
         $infusions = ProductCategory::where('slug', 'infusions')->first();
-        $skin = ProductCategory::updateOrCreate(
-            ['slug' => 'skin-care'],
-            ['name' => 'Skin & Baby Care', 'description' => 'Saffron-infused soap and oils.', 'sort_order' => 4, 'is_active' => true]
-        );
 
         // Photos are the ORHUES packshots shipped in public/assets/images/products.
-        // Descriptions repeat what is printed on each pack. Prices for the soap and
-        // baby oil are placeholders; edit them in /admin > Products.
+        // Descriptions repeat what is printed on each pack. Soap, baby oil, drink and gift
+        // box are listed without a price in the shop's "More from ORHUES" section.
         $rows = [
             [
                 'cat' => $threads, 'slug' => 'premium-harvest',
@@ -135,20 +131,6 @@ class LiveContentSeeder extends Seeder
                 'short' => 'Pure and natural saffron almond oil. Nourishes skin and hair for a radiant, natural glow.',
                 'price' => 430, 'weight' => '50 ml',
                 'image' => 'saffron-almond-oil', 'best' => false,
-            ],
-            [
-                'cat' => $skin, 'slug' => 'saffron-baby-oil',
-                'name' => 'ORHUES Saffron Baby Oil',
-                'short' => 'A pure homemade remedy, infused with Kashmiri saffron, for soft and glowing healthy skin.',
-                'price' => 350, 'weight' => null,
-                'image' => 'saffron-baby-oil', 'best' => false,
-            ],
-            [
-                'cat' => $skin, 'slug' => 'saffron-soap',
-                'name' => 'ORHUES Saffron Soap',
-                'short' => 'Saffron soap for soft, natural and healthy skin.',
-                'price' => 180, 'weight' => '75 g',
-                'image' => 'saffron-soap', 'best' => false,
             ],
         ];
 
