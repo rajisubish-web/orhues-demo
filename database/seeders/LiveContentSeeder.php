@@ -46,6 +46,7 @@ class LiveContentSeeder extends Seeder
             $this->homeSections();
             $this->technologyCards();
             $this->navigation();
+            $this->farmPhotos();
         });
     }
 
@@ -397,6 +398,94 @@ HTML;
                 'route_name' => null,
                 'url' => $url,
                 'sort_order' => $i,
+                'is_active' => true,
+            ]);
+        }
+    }
+
+    /**
+     * The ORHUES grow-room photographs (public/assets/images/farm/farm-01 ... farm-15),
+     * placed on page banners, the story/infrastructure sections, blog covers and the gallery.
+     */
+    private function farmPhotos(): void
+    {
+        $img = fn (int $n) => $this->copySeedImage(sprintf('assets/images/farm/farm-%02d.webp', $n));
+
+        // Page banners (rows are created when a page has none yet; the views fall back to
+        // their default headings for anything left empty).
+        $heroes = [
+            'services'       => [15, 'Training batch inside the ORHUES saffron grow room'],
+            'infrastructure' => [10, 'Climate-controlled saffron grow room with stacked trays'],
+            'technology'     => [4,  'Saffron flowers under full-spectrum LED grow lights'],
+            'masterclass'    => [15, 'Training batch inside the ORHUES saffron grow room'],
+            'gallery'        => [8,  'Saffron flowering in blue trays under grow lights'],
+            'heritage'       => [11, 'Inspecting saffron flowers in the grow room'],
+            'contact'        => [1,  'Saffron crocus flowers in bloom'],
+        ];
+
+        foreach ($heroes as $slug => [$n, $alt]) {
+            $path = $img($n);
+            if (! $path) {
+                continue;
+            }
+            HeroSection::updateOrCreate(
+                ['page_slug' => $slug],
+                ['background_image_path' => $path, 'background_image_alt' => $alt, 'is_active' => true]
+            );
+        }
+
+        // Section images
+        PageSection::where('page_slug', 'heritage')->where('section_key', 'story')
+            ->update(['image_path' => $img(14)]);
+        PageSection::where('page_slug', 'infrastructure')->where('section_key', 'intro')
+            ->update(['image_path' => $img(3)]);
+
+        MasterclassCourse::query()->update(['preview_image_path' => $img(15)]);
+
+        // Blog covers (placeholders until each article gets its own image)
+        $covers = [
+            'education-times-features-orhues-ai-saffron-farm' => 12,
+            'samakalika-malayalam-features-orhues-indoor-saffron' => 8,
+            'onmanorama-features-orhues-saffron-seed-success' => 14,
+            'manorama-online-visits-kashmiri-kesar-agri-tech-exploring-the-possibilities-of-indoor-saffron-cultivation-in-kerala-2' => 15,
+            'etv-bharat-features-orhues-indoor-saffron-thrissur' => 1,
+            'mathrubhumi-english-features-kashmiri-kesar-agri-techs-innovative-indoor-saffron-cultivation-in-thrissur' => 3,
+        ];
+        foreach ($covers as $slug => $n) {
+            BlogPost::where('slug', $slug)->update(['cover_image_path' => $img($n)]);
+        }
+
+        // Gallery: the new photos first, existing sample photos after them.
+        GalleryItem::where('page_section', 'gallery')->increment('sort_order', 100);
+
+        $photos = [
+            [1,  'cultivation', 'Saffron crocus in full bloom'],
+            [14, 'cultivation', 'Saffron flower close-up'],
+            [3,  'farm',        'Vertical grow racks in full bloom'],
+            [15, 'farm',        'A training batch in the grow room'],
+            [4,  'cultivation', 'Flowering under full-spectrum LED strips'],
+            [9,  'harvest',     'Hand-picked petals and saffron threads'],
+            [10, 'farm',        'Climate-controlled grow room'],
+            [11, 'farm',        'Inspecting the crop'],
+            [2,  'cultivation', 'Blooms under grow lights'],
+            [8,  'cultivation', 'Fresh blooms in the trays'],
+            [5,  'farm',        'Racks of flowering corms'],
+            [12, 'farm',        'Checking flowers on the rack'],
+            [6,  'farm',        'Flowering trays, harvest stage'],
+            [13, 'farm',        'Visitors at the grow room'],
+            [7,  'farm',        'Saffron trays under LED lighting'],
+        ];
+
+        foreach ($photos as $i => [$n, $category, $caption]) {
+            GalleryItem::create([
+                'page_section' => 'gallery',
+                'category' => $category,
+                'media_type' => 'image',
+                'image_path' => $img($n),
+                'title' => $caption,
+                'alt_text' => $caption,
+                'caption' => $caption,
+                'sort_order' => $i + 1,
                 'is_active' => true,
             ]);
         }
