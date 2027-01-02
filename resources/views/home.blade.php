@@ -10,7 +10,8 @@
      ============================================================ --}}
 {{-- One-line php statements only: a multi-line php block here would swallow the one-liners above it. --}}
 @php($heroBgUrl = $hero?->background_image_url ?: $fallbackImage)
-@php($showProductSlide = (bool) $heroProduct)
+{{-- Best-seller slide switched off (set back to (bool) $heroProduct to show it again). --}}
+@php($showProductSlide = false)
 @php($showClassSlide = $heroCourse && \Illuminate\Support\Facades\Route::has('training'))
 @php($heroSlideCount = 1 + (int) $showProductSlide + (int) $showClassSlide)
 @php($heroTitle = 'mt-5 font-serif font-light text-white text-[2.5rem] leading-[1.06] sm:text-[3.25rem] lg:text-[4.5rem] tracking-[-0.01em]')
