@@ -75,7 +75,7 @@ class LiveContentSeeder extends Seeder
             'cta_primary_url' => '/shop',
             'cta_secondary_label' => null,
             'cta_secondary_url' => null,
-            'background_image_path' => 'heroes/saffron-crocus-bloom.webp',
+            'background_image_path' => $this->copySeedImage('assets/images/farm/farm-01.webp'),
             'background_image_alt' => 'Saffron crocus flowers in bloom under grow lights',
         ]);
     }
@@ -213,7 +213,7 @@ HTML;
                 'channeliam-features-orhues-indoor-saffron-kerala',
                 "Channeliam Features ORHUES and James Kappani's Indoor Saffron Journey in Kerala",
                 "Channeliam featured ORHUES and founder James Kappani's journey from defence to growing 100% organic saffron indoors in Thrissur, Kerala.",
-                '2026-12-06', 'blog/01M95XND1PFQFBQPJ37D0SWFNE.jpg', $channeliamBody,
+                '2026-12-06', $this->copySeedImage('assets/images/farm/farm-11.webp'), $channeliamBody,
             ],
             [
                 'education-times-features-orhues-ai-saffron-farm',
@@ -275,11 +275,11 @@ HTML;
         GalleryItem::where('page_section', 'gallery_featured_videos')->delete();
 
         $rows = [
-            ['Mathrubhumi', 'gallery/01M97KYQZ2R25BNK9R8Q6WHW5C.jpg', 'https://youtu.be/DMVx0PsRLLY'],
-            ['Manorama', 'gallery/01M97KZ9WVC4CP8WFJVXKQ23M2.jpg', 'https://youtu.be/GFKMf0acT6E'],
-            ['OneIndia', 'gallery/01M97M04VX3XT3QDW8ZBX38RJ7.jpg', 'https://youtu.be/ZXEpAqd8MYQ'],
-            ['Asianet', 'gallery/01M97M0F369MJD96GR7FXF4NZG.jpg', 'https://youtu.be/7V-fO_3VLcU'],
-            ['Zee Malayalam', 'gallery/01M97M0S7YQYWCMBGY5QX8VPQD.jpg', 'https://youtu.be/T5rcG7jcRLU'],
+            ['Mathrubhumi', $this->copySeedImage('assets/images/farm/farm-11.webp'), 'https://youtu.be/DMVx0PsRLLY'],
+            ['Manorama', $this->copySeedImage('assets/images/farm/farm-15.webp'), 'https://youtu.be/GFKMf0acT6E'],
+            ['OneIndia', $this->copySeedImage('assets/images/farm/farm-13.webp'), 'https://youtu.be/ZXEpAqd8MYQ'],
+            ['Asianet', $this->copySeedImage('assets/images/farm/farm-12.webp'), 'https://youtu.be/7V-fO_3VLcU'],
+            ['Zee Malayalam', $this->copySeedImage('assets/images/farm/farm-10.webp'), 'https://youtu.be/T5rcG7jcRLU'],
         ];
 
         foreach ($rows as $i => [$title, $thumb, $url]) {
@@ -314,7 +314,6 @@ HTML;
     {
         MasterclassCourse::query()->update([
             'tagline' => '1-day offline or 3-day online training · from ₹8,000 + GST',
-            'preview_image_path' => 'masterclass/01KX8SR64XMD0B307WDZJFA8JJ.webp',
         ]);
     }
 
