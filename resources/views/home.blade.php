@@ -218,6 +218,91 @@
 </section>
 
 {{-- ============================================================
+     3b. Video — a look inside the grow room
+     ============================================================ --}}
+<section class="bs-section bg-background" id="farm-video">
+<style>
+.fv-frame{position:relative;max-width:1040px;margin:44px auto 0;border-radius:28px;overflow:hidden;background:#1b1208;aspect-ratio:16/9;box-shadow:0 40px 80px -40px rgba(60,30,0,.65)}
+.fv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fv-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(20,10,0,0),rgba(20,10,0,.55));pointer-events:none}
+.fv-controls{position:absolute;z-index:2;right:18px;bottom:18px;display:flex;gap:10px}
+.fv-btn{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#944a00;cursor:pointer;transition:transform .25s,background .25s}
+.fv-btn:hover{transform:scale(1.08);background:#fff}
+.fv-btn:focus-visible{outline:3px solid #e67e22;outline-offset:2px}
+.fv-btn svg{width:20px;height:20px}
+.fv-btn .fv-i-play,.fv-btn .fv-i-off{display:none}
+.fv-frame.is-paused .fv-i-pause{display:none}
+.fv-frame.is-paused .fv-i-play{display:block}
+.fv-frame.is-muted .fv-i-on{display:none}
+.fv-frame.is-muted .fv-i-off{display:block}
+.fv-badge{position:absolute;z-index:2;left:20px;bottom:22px;color:#fff;font:600 .7rem/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (max-width:640px){.fv-frame{border-radius:18px;margin-top:30px}.fv-btn{width:40px;height:40px}.fv-controls{right:12px;bottom:12px}.fv-badge{left:14px;bottom:18px}}
+</style>
+<div class="bs-container">
+<div class="mx-auto max-w-3xl text-center reveal">
+<span class="kicker">See It Grow</span>
+<h2 class="h-serif mt-4">Inside the ORHUES Grow Room</h2>
+<p class="sub mx-auto mt-5">A short look inside our climate-controlled room in Puthur, Thrissur, and the saffron it produces.</p>
+</div>
+
+<div class="fv-frame is-muted reveal" id="fvFrame">
+<video class="fv-video" id="fvVideo" muted loop playsinline preload="metadata" poster="{{ asset('assets/video/plucking-saffron-poster.jpg') }}" aria-label="Video: inside the ORHUES indoor saffron grow room">
+<source src="{{ asset('assets/video/plucking-saffron.mp4') }}" type="video/mp4">
+</video>
+<span class="fv-badge">Grown indoors in Kerala</span>
+<div class="fv-controls">
+<button type="button" class="fv-btn" id="fvPlay" aria-label="Play or pause video">
+<svg class="fv-i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+<svg class="fv-i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<button type="button" class="fv-btn" id="fvSound" aria-label="Turn sound on or off">
+<svg class="fv-i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+<svg class="fv-i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+</button>
+</div>
+</div>
+</div>
+<script>
+(function () {
+    var frame = document.getElementById('fvFrame');
+    var v = document.getElementById('fvVideo');
+    if (!frame || !v) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = reduce;
+
+    function sync() {
+        frame.classList.toggle('is-paused', v.paused);
+        frame.classList.toggle('is-muted', v.muted);
+    }
+    function play() { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+
+    document.getElementById('fvPlay').addEventListener('click', function () {
+        if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+    });
+    document.getElementById('fvSound').addEventListener('click', function () {
+        v.muted = !v.muted;
+        if (!v.muted && v.paused) { userPaused = false; play(); }
+        sync();
+    });
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting && !userPaused) { play(); }
+                else if (!e.isIntersecting && !v.paused) { v.pause(); }
+            });
+        }, { threshold: 0.35 }).observe(frame);
+    } else if (!reduce) {
+        play();
+    }
+    sync();
+})();
+</script>
+</section>
+
+{{-- ============================================================
      4. Our Services — Class and Infrastructure
      ============================================================ --}}
 @php($servicesSection = $pageSections?->get('services'))
